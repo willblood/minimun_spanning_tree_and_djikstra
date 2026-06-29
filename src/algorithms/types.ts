@@ -39,3 +39,37 @@ export interface KruskalResult {
   steps: AlgoStep[]
   totalWeight: number
 }
+
+export interface AdvancedStep {
+  type:
+    | 'forward-visit'
+    | 'backward-visit'
+    | 'forward-candidate'
+    | 'backward-candidate'
+    | 'forward-accepted'
+    | 'backward-accepted'
+    | 'meet'
+    | 'intermediate'
+    | 'relay-improved'
+    | 'path'
+  nodeId?: string
+  edgeId?: string
+  message: string
+}
+
+export interface ParallelDijkstraResult {
+  path: string[]
+  pathWeight: number
+  steps: AdvancedStep[]
+  forwardVisited: string[]
+  backwardVisited: string[]
+  meetNode: string | null
+}
+
+export interface MatrixResult {
+  path: string[]
+  pathWeight: number
+  steps: AdvancedStep[]
+  matrix: number[][]
+  nodeIds: string[]
+}
