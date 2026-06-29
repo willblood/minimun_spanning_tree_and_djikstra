@@ -3,14 +3,18 @@ import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { useGraphStore } from './stores/graphStore'
 import { useKruskalStore } from './stores/kruskalStore'
+import { useAdvancedStore } from './stores/advancedStore'
 
 const route = useRoute()
 const graphStore = useGraphStore()
 const kruskalStore = useKruskalStore()
+const advancedStore = useAdvancedStore()
 
-const activeGraph = computed(() =>
-  route.path === '/kruskal' ? kruskalStore.graph : graphStore.graph,
-)
+const activeGraph = computed(() => {
+  if (route.path === '/kruskal') return kruskalStore.graph
+  if (route.path === '/advanced') return advancedStore.graph
+  return graphStore.graph
+})
 </script>
 
 <template>
@@ -41,6 +45,13 @@ const activeGraph = computed(() =>
           :class="route.path === '/kruskal' ? 'bg-slate-100 text-slate-800' : 'text-slate-300 hover:text-white hover:bg-slate-700'"
         >
           Kruskal's MST
+        </router-link>
+        <router-link
+          to="/advanced"
+          class="px-4 py-1.5 rounded-t-lg text-sm font-semibold transition-colors"
+          :class="route.path === '/advanced' ? 'bg-slate-100 text-slate-800' : 'text-slate-300 hover:text-white hover:bg-slate-700'"
+        >
+          Advanced Shortest Path
         </router-link>
       </div>
     </header>
